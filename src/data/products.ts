@@ -1,0 +1,490 @@
+import type { Product } from "@/types";
+import { METAL_OPTIONS } from "./metals";
+
+/**
+ * Mock product catalog.
+ *
+ * This stands in for a future CMS/commerce API (Directus, Shopify, custom
+ * backend, etc). Every consumer in the app reads products through
+ * `services/product-service.ts` rather than importing this file directly,
+ * so swapping the data source later only requires editing that one module.
+ */
+export const PRODUCTS: Product[] = [
+  {
+    id: "prod_elara_solitaire",
+    slug: "elara-solitaire-ring",
+    name: "The Elara Solitaire Ring",
+    collection: "The Bridal Collection",
+    category: "rings",
+    price: 12450,
+    description:
+      "A timeless testament to devotion, the Elara Solitaire features a hand-selected round brilliant diamond suspended in our signature minimalist setting. Designed to allow maximum light entry, capturing brilliance from every angle.",
+    images: [
+      {
+        id: "img_elara_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBBk5UOqwqFXESwDdezaEWrWVNivUNVFMlu7MT_ms4yzRj2WiJ3jxjS5fgkHceQ0xT1tiw4BUpkG2Ui7j0lXDPHWuXtxoqTSjQRaVa7STEo6hv_xp6RkSN4GoSrtZCvLJbbCe-Udb-OEDqaedXSnNk4ESQU-_3wcr-LKwkaE0__JA3QGJt092ebH0QrPd4erkGqUDiE9CzKTXEJ0_O7rZog5WYdX7kzv2SRQ2Uz2BCodQliaVdWF6t86nLqAQlk3JIKwP-AkcwwgMY",
+        alt: "The Elara Solitaire diamond ring, 2-carat round brilliant cut in an 18k yellow gold band",
+      },
+      {
+        id: "img_elara_2",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBzKgXVbVU1RXfVFuwRunutLzRaCQ9lbjfNaSTOtjeqhJJLZKOhFtJTtmJ5deGdmS02hiKMzEw8Sl4yxT3MqNUt14mgZYoA1kmTDykkV_cTzJcDAbMkCHQe0whd1mCIJi-G1N7_b2JHFKpV4BSV4MyNIUlk9oT644Uu68wf0pMsIZOuSeDmCf2l7sghG9lx3MAM_EWI0kG12NMLfNihxOU6RdwomFuRnXE40P6E2D_rE2b6-kFE0ravQklEDe0N_7zpMw4nO6UjRhY",
+        alt: "Close-up studio shot of the Elara Solitaire ring's platinum four-prong setting",
+      },
+      {
+        id: "img_elara_3",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDF5THt2oQ4pZCFETa-n3ED2pibdeAOsFv7DRSiJSdMKTPEJunZ2uFqxZCS_xsNdz0wMPJo6Sia_-klid33z3fDFaCWOtmIXaTYHklWF3fEuH-dxKHL6aA_qS9VP7tQTjWtVVK5q24pXBPMaIEo02wxtcXcWSgt6oLvDLwBgWPdeguGpGvbRrXqVlj-VU38DkVsP-H2Hrk5rRnMlzOQXP6KWG3hCXQmNNSS4ri6bwPvfY1XpMppLM16_pQybXLfWuL7KMuOkm50j9I",
+        alt: "Lifestyle photograph of the Elara Solitaire ring worn on a hand in warm sunlight",
+      },
+      {
+        id: "img_elara_4",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuApkCSiGhmcsRt4I9tiUoXyrqxt9mLYo_RJqmMihDAu3iOruc-s-B6Y3Cmib1Tg2NmNZQiSPgai6e6K_PxMNki4pd4E41XfJA9T57HtqE1C792Jm5os4XaVdbD9D4yfIC7LJYHTJFZyfLJYTbj91GnpdrMjbyvVW8Qt28TbzBeGPDVQg1IcFKC4KExZsgl1oLvz1mGNe6roZadSTBLBAfh24DCR_8EYz08esszW3mze3-n72XhIwJQSYiDMPkqRHJm4qlTCnb5ss6M",
+        alt: "Macro side profile of the solitaire diamond ring's platinum basket setting",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold, METAL_OPTIONS.roseGold, METAL_OPTIONS.whiteGold],
+    stone: "diamond",
+    caratOptions: [
+      { label: "1.5 Carat", value: "1.5" },
+      { label: "2.0 Carat", value: "2.0" },
+      { label: "2.5 Carat", value: "2.5" },
+    ],
+    diamondQualityOptions: [
+      { label: "Ideal (F/VVS1)", value: "ideal-f-vvs1" },
+      { label: "Premium (E/VS1)", value: "premium-e-vs1" },
+    ],
+    sizeOptions: [
+      { label: "5", value: "5" },
+      { label: "5.5", value: "5.5" },
+      { label: "6", value: "6" },
+      { label: "6.5", value: "6.5" },
+      { label: "7", value: "7" },
+    ],
+    details: [
+      "Handcrafted in our New York atelier",
+      "Signature 18k Yellow Gold 1.8mm band",
+      "GIA Certified Round Brilliant Diamond",
+      "Conflict-free sourcing and ethical manufacturing",
+    ],
+    shippingInfo:
+      "Complimentary insured shipping on all orders. Ships in a signature Aurelian presentation box within 5-7 business days.",
+    certificationInfo:
+      "Every diamond ships with an independent GIA grading certificate and a lifetime Aurelian warranty card.",
+    rating: 5,
+    reviewCount: 42,
+    isFeatured: true,
+  },
+  {
+    id: "prod_emerald_verdant_pendant",
+    slug: "emerald-verdant-pendant",
+    name: "Emerald Verdant Pendant",
+    collection: "High Jewelry",
+    category: "necklaces",
+    price: 8950,
+    description:
+      "An exquisite 18k yellow gold necklace with a pear-shaped emerald pendant surrounded by a halo of small white diamonds, laid on a delicate chain that catches the light from every angle.",
+    images: [
+      {
+        id: "img_emerald_pendant_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDjaEWRT5HdlIFx5SbbjlhKq1VKGL0SGydWdb5fknr47WmZ0PhMWGkFdClpO1vy_M61zw8KGEfwt6z8kzFnrPXOtlSEfQpvDE9tr_W1vTwv0hNcKvrHRLvLm808q_8p-2n8UeXgsbm1fPA_6tObWYj8xiex-_Oj6-nVP8yJtLroHs1W42svAGdUwDIRszvrCoZZDwo6FCwpBHN1dgVF2Boi3kjVlLLn39nfgK-XSvn2p6v9NaC5QV0YDhOFLUBgpdTjyT8BRbO7ZhE",
+        alt: "An 18k yellow gold necklace with a pear-shaped emerald pendant halo-set with diamonds",
+      },
+      {
+        id: "img_emerald_pendant_2",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCrrua6-xY-wUvda1BkeEXZi8vdwFUZIXDPVATgEczj2Qg4UdKZX5E4EiOLHk_sgC8B8FMRp4piSltYIBJM83aUokfbRDz00shdRDRXPoq-RjzC_8uzEjYr59-XqXjkY4Li2CrFWXZHfcR1yAOgPsEz-XfvFNZVFSc0cf5V6C0li2xgwLTF5eOqfIqJGkUvOWYDKYOx8qN_L-mL7tSDyb-7FfcyxeZ7iGnUzEF6A-gGgkRVcAHOhqLonQ3hAkq45QGJO5OaFtdgf60",
+        alt: "Model wearing the emerald and gold pendant necklace",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold],
+    stone: "emerald",
+    sizeOptions: [
+      { label: "16 inch", value: "16" },
+      { label: "18 inch", value: "18" },
+      { label: "20 inch", value: "20" },
+    ],
+    details: [
+      "Hand-set pear-shaped Colombian emerald",
+      "Diamond halo, approx. 0.4ct total weight",
+      "18k yellow gold cable chain with lobster clasp",
+    ],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes gemological certificate and lifetime Aurelian warranty.",
+    rating: 4.9,
+    reviewCount: 27,
+    isFeatured: true,
+  },
+  {
+    id: "prod_celestial_drop_earrings",
+    slug: "celestial-drop-earrings",
+    name: "Celestial Drop Earrings",
+    collection: "Collections",
+    category: "earrings",
+    price: 15200,
+    description:
+      "Cascading diamond drop earrings in white gold, catching the light to create brilliant starburst sparkles with every movement.",
+    images: [
+      {
+        id: "img_celestial_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBWRTc2vtwahFRPAk17wzgcj2sIdD6tnYSMs3QuJP98H--1s8khcy84i-CBcltggZHnJJN_n49Slg8dYNQa1-QKk2jyAoAwdUeIMsiNeIt42asyhsPTQef4txFa3YZqx_Gq7KFqu649HAPqhj2vbu8bJE5cNBaY9gOj3p-Zmx_6HaURgWTiqRIFkxV37hDhkDl9qnjzGhNmfV8cS-i_mdE2O8SUr44Smm17F1OEb5KA6SPxDvdt2bXHwexAxPLavqE8pnYuezSJirQ",
+        alt: "Cascading diamond drop earrings in white gold on a minimal stand",
+      },
+      {
+        id: "img_celestial_2",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCOIUQvmZf4BhDkDHH0EVEHi7IebDc0-_nnfLhxbnXWNoqumQjlGVV4-z56vv_F_M2lnAZIcPQ9MtpktRA7mYp9LmBOZEWOemqm9b73WxTRlTlU8Zc_AvMoNwjaukWByR_0QosN6Ob1u4z6fZwLixQOoPXrssD_rAuofrE2xxK4LUva_ZnsmKPVAp45TJvcz4rJ-irXq2hgHWM1Q9D0CHNPOEgAkzte-Rx5BYkb4jAKnSs0CgEfQibG82tVbHWD9PmpRDLRgDBPc3g",
+        alt: "Close up of the pavé setting on the Celestial Drop earrings",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.whiteGold, METAL_OPTIONS.platinum],
+    stone: "diamond",
+    details: [
+      "Cascading brilliant-cut diamonds, approx. 2.1ct total weight",
+      "White gold setting with secure butterfly backs",
+      "Handcrafted in limited quantities each season",
+    ],
+    shippingInfo: "Complimentary insured shipping. Ships within 7-10 business days.",
+    certificationInfo: "Includes gemological certificate and lifetime Aurelian warranty.",
+    rating: 4.8,
+    reviewCount: 19,
+  },
+  {
+    id: "prod_lumina_rose_bangle",
+    slug: "lumina-rose-bangle",
+    name: "Lumina Rose Bangle",
+    collection: "Modern Minimalist",
+    category: "bracelets",
+    price: 4200,
+    description:
+      "A sleek, modern 18k rose gold bangle with three small inset diamonds in a minimalist tension setting, sophisticated and effortless to wear daily.",
+    images: [
+      {
+        id: "img_lumina_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCTP0hTPvNm7GAaY2anTN4UItBQ2LEsbGtRHij_aD_58zXX0jpWnzxMK65NK683HxwFYpE5zl8wcvijeT2bM-Vwa1IvzKXQzIPM1sUimVuFkSJHVyNBhs8hQCF2Tx44wBxGvdKi1lAzLyD_ms_-A3hrxY3cbbgzPpUnUdL5EAg9AvqKuZMDEI9aiN0juElPEumlxiiobMm_hWsh_Izd2ZAxyIUuvFlIkE-WLZC2AcCpooAgu49s-lc5YlSI-O2t6gHqM5dOhjfdft0",
+        alt: "18k rose gold bangle with three inset diamonds in a tension setting",
+      },
+      {
+        id: "img_lumina_2",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuA28pccenWS8ACC7Gzz65Y85g6ETETKurRUQy9qA0McW1r7MTDuGtRUj_02REfvXMnGLzSEcc4D0Jh0Req1lOTTL7LWCXS6LW3pkqcpXDt1Dwd3DryCW0SA6n0V7OiVSR2tBqRDvDsWoJ_OyZBjJi9uAPB414TdzsfLcvGxoa1n4lQuEMhA72AQ6fFeTs-rz2IfoSTVykLciZH4Mwad4-50KG4CQ77tMqm8ZfF9BTsySPSHdsERWb8I8RJry2shbLjnF2xSd7d1Vqg",
+        alt: "The Lumina Rose Bangle worn on a wrist resting on white silk",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.roseGold],
+    stone: "diamond",
+    sizeOptions: [
+      { label: "Small", value: "s" },
+      { label: "Medium", value: "m" },
+      { label: "Large", value: "l" },
+    ],
+    details: ["18k rose gold, tension-set diamonds", "Hinged clasp for everyday wear"],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.7,
+    reviewCount: 14,
+    isNew: true,
+  },
+  {
+    id: "prod_azure_eternity_band",
+    slug: "azure-eternity-band",
+    name: "Azure Eternity Band",
+    collection: "Heritage Collection",
+    category: "rings",
+    price: 6800,
+    description:
+      "A sapphire and platinum eternity band with square-cut blue sapphires alternating with round brilliant diamonds, set in a delicate shared-prong setting.",
+    images: [
+      {
+        id: "img_azure_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuA28pccenWS8ACC7Gzz65Y85g6ETETKurRUQy9qA0McW1r7MTDuGtRUj_02REfvXMnGLzSEcc4D0Jh0Req1lOTTL7LWCXS6LW3pkqcpXDt1Dwd3DryCW0SA6n0V7OiVSR2tBqRDvDsWoJ_OyZBjJi9uAPB414TdzsfLcvGxoa1n4lQuEMhA72AQ6fFeTs-rz2IfoSTVykLciZH4Mwad4-50KG4CQ77tMqm8ZfF9BTsySPSHdsERWb8I8RJry2shbLjnF2xSd7d1Vqg",
+        alt: "Sapphire and platinum eternity band against a mirrored surface",
+      },
+      {
+        id: "img_azure_2",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDT_ybh22fKBK1dQaQSliRSU1Q3YzMviJSo3KSzAc26cqrKBuf_ntvGTFsk1n_rLb6vjxn1L_9tZ7Hr8dhbMcPFGmlssuT2Sf4MXAdQDeIvMVdoIcfTa4RazSBijRqxRiZaIH9TnLeQYWq4tl0T4hB6CJaWwHqDcAqXS9WdRrnCj3QCice79C-ECSnm1vKhuTbncnFd-10Vlj2dNBHzlyZShxSz86vHoCZv5jA_1PZeoroDD7bXuGwj75mNv6ZAVMQvpUdiQVVgur4",
+        alt: "Profile view of the eternity band's shared-prong setting",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.platinum, METAL_OPTIONS.whiteGold],
+    stone: "sapphire",
+    sizeOptions: [
+      { label: "5", value: "5" },
+      { label: "6", value: "6" },
+      { label: "7", value: "7" },
+    ],
+    details: [
+      "Alternating square-cut sapphires and round diamonds",
+      "Platinum shared-prong setting",
+      "Flush-fit, designed to pair with solitaire engagement rings",
+    ],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes gemological certificate and lifetime Aurelian warranty.",
+    rating: 4.9,
+    reviewCount: 31,
+  },
+  {
+    id: "prod_solar_flare_pendant",
+    slug: "solar-flare-pendant",
+    name: "The Solar Flare Pendant",
+    collection: "High Jewelry",
+    category: "necklaces",
+    price: 24000,
+    description:
+      "A magnificent yellow diamond pendant set in custom 18k yellow gold filigree, hanging from a delicate gold chain with rich, golden brilliance.",
+    images: [
+      {
+        id: "img_solar_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuAMyHjneogplz1W6qqQSPhtZU-k-nkS1QwtTpHNtsQam7I3d7UhgLrEHlHTpmKsTPIA2kp6gzTVmw2wFxtVB9oeeiZqlhNvNudOwfu2w-P8aAn2e3HGNQHJtpn0DG6-TH2Q74phwUqcSWcz8WR2bospgxBL2hegWwzTd6azfHDO9KnmTK17ULleypfuge6LCrKmllJBEtxPCYdE7tjBRdMyHgkYif5mowKrwvGJkGkkfvSr2AULixYhRHVOj6tG1TNcXhUlMbHQYCQ",
+        alt: "A yellow diamond pendant set in 18k yellow gold filigree",
+      },
+      {
+        id: "img_solar_2",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCKijmCAx2qZuj9LLdZSsejFXR40MuxCTOtrmClfjdLNlcYQVk9Jf3K-M4OYvIGJMPcd85QAzj_54Y0p_TSgL8j43d6vRsUesBW5AE-HOvEqwkFZyJ_nR4E0pdsSpM0lm-OkW_8oEH124d2hoNkR_EYhubfq-1oAjGfNsX5vZFimQXT6Tn1iIZMQalxXQWUXF0x6TBW0gytFBEo5UVLufS7nCGvOnit_uuD-tpIA7nhHSpBre8VCDoryBH5Em5y7nLGAA4zhl-WDUc",
+        alt: "Model wearing the Solar Flare pendant with an open-back gown",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold],
+    stone: "diamond",
+    details: [
+      "Rare fancy-yellow center diamond, GIA certified",
+      "Hand-fabricated 18k yellow gold filigree setting",
+      "One-of-a-kind, made to order",
+    ],
+    shippingInfo: "White-glove insured delivery, ships within 10-14 business days.",
+    certificationInfo: "Includes GIA certificate and lifetime Aurelian warranty.",
+    rating: 5,
+    reviewCount: 8,
+    isFeatured: true,
+  },
+  {
+    id: "prod_celestial_diamond_earrings",
+    slug: "celestial-diamond-earrings",
+    name: "Celestial Diamond Earrings",
+    collection: "Signature Studs",
+    category: "earrings",
+    price: 2800,
+    description:
+      "A pair of minimalist 18k yellow gold diamond stud earrings, round brilliant cut, clean and brightly lit for a sense of everyday luxury.",
+    images: [
+      {
+        id: "img_celestial_stud_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCGW3fawQa_6g0g6Kq5MEsOTNee_OTtUbISTiUAiqJDBR-JJoM3kVrD5AXAORm2HLna0AiRYP9cqs4yBiM5mPlQiTUt-gW6W8dMA-KTmYstzEMBqyOqIqj3E2dvma8rY5b8u4ce1YoqQA6lVz4FcslbJnFR62zWutgOqidaxb8wqc2q4LehNsiKC3ei0SZXM88tQ86uWEsUPYy1yd6g5GVthQcuQk24C1yzEoRC9OiUJuRh49Ss3jYGctMKoPkxUMK2pzJs3saSYLQ",
+        alt: "Minimalist 18k yellow gold diamond stud earrings",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold, METAL_OPTIONS.whiteGold],
+    stone: "diamond",
+    details: ["Round brilliant diamonds, 0.5ct total weight", "Secure screw-back closures"],
+    shippingInfo: "Complimentary insured shipping. Ships within 3-5 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.9,
+    reviewCount: 56,
+  },
+  {
+    id: "prod_eternal_pave_band",
+    slug: "eternal-pave-band",
+    name: "Eternal Pavé Band",
+    collection: "Wedding Bands",
+    category: "rings",
+    price: 3450,
+    description:
+      "A delicate 18k yellow gold wedding band featuring a half-circle of pavé-set diamonds, slim and elegant, designed to sit flush against a solitaire.",
+    images: [
+      {
+        id: "img_pave_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBqzOgaw2FHBkdtbzM7-pJt2ij6b1MPSbXTmv-VsX220-4OltrXuJJXgXTCnhJ8n4Flc6hKGlsmVzrUeNAFVSejsH-TeCD8qEKkP_5Iwyj2UJQ7gQaK7Kmhmw3WMYVhzeAxk7H9FdxUgVzmc9s8mCBF6DVuaLm0BJNwL4VaDpHwo9ms-I7HwQfhxjFL4R7tNn6PzCyR0gX-C7Gs4wY52OKC1xGTvznq220UOvYYgmGyde6XHpG7ExcOEqeq7lIh0f-65ClP86TxoEk",
+        alt: "18k yellow gold pavé wedding band on soft-focus silk",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold, METAL_OPTIONS.roseGold],
+    stone: "diamond",
+    sizeOptions: [
+      { label: "5", value: "5" },
+      { label: "6", value: "6" },
+      { label: "7", value: "7" },
+    ],
+    details: ["Half-circle pavé diamonds", "Designed to pair flush with the Elara Solitaire"],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.8,
+    reviewCount: 22,
+  },
+  {
+    id: "prod_marquise_ethereal_ring",
+    slug: "marquise-ethereal-ring",
+    name: "Marquise Ethereal Ring",
+    collection: "Bridal Collection",
+    category: "rings",
+    price: 3450,
+    description:
+      "A delicate 18k yellow gold ring featuring a brilliant-cut marquise diamond set in a minimalist band, warm and crystalline against every skin tone.",
+    images: [
+      {
+        id: "img_marquise_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBKWKKLI31WiDFu4rGIkdzUGi0Iw9cXnJ6fYup25oxZ-39rRyASei55BwkFIB3YUUceT3JyFEllp5AjAvQuE3casTKpugM7rKRHG2mo6m2-e34vPLwJG5UxbEzqiYvElhxJ5fAoARzYdiuTAjs5z7dI5KecRbV08mwxhJglRL5VTSj44TyF32QeeaQ7cm5ps0_w8uQPyi6jh8O4t_mHqS193IYp_8q5sKQvIiGT5orDyqFCJJ5opKtWDvRKZ66TijAqnziZTR7P-VI",
+        alt: "Marquise diamond ring in 18k yellow gold",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold],
+    stone: "diamond",
+    sizeOptions: [
+      { label: "5", value: "5" },
+      { label: "6", value: "6" },
+      { label: "7", value: "7" },
+    ],
+    details: ["Marquise-cut center diamond", "Minimalist 18k yellow gold band"],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes gemological certificate and lifetime Aurelian warranty.",
+    rating: 5,
+    reviewCount: 11,
+  },
+  {
+    id: "prod_emerald_cascade_drops",
+    slug: "emerald-cascade-drops",
+    name: "Emerald Cascade Drops",
+    collection: "High Jewelry",
+    category: "earrings",
+    price: 5800,
+    description:
+      "Elegant drop earrings crafted from white gold featuring cascading pear-shaped emeralds, deep and vibrant, catching soft studio light with subtle refractions.",
+    images: [
+      {
+        id: "img_cascade_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuB422RWwZvzUC5FhigyqVBLm3ZaL3wNnIpLKapytjwasN1wYYQZEkfj1JJk2HF8vnXpL2HJ_KIeM5Z9-mjCuTtV--gNp1643l3Ws1sSt6aJh-QIusomv2j9kSbQORDuW8Ve7y-CyJev9WnsRJTD4TpXMqkM7xJnWKoYEkjrwJO5c6QiFXC5Wf_ltwDgQFcm074S8BkZz1-dQpaGVRLXvysjuw6cJ2Ujne1SXhBSWKrIBaQGpmXINgBJXAzSrttd3HYAF_tdOLjlNSU",
+        alt: "White gold drop earrings with cascading pear-shaped emeralds",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.whiteGold],
+    stone: "emerald",
+    details: ["Cascading pear-shaped Colombian emeralds", "Secure white gold post backs"],
+    shippingInfo: "Complimentary insured shipping. Ships within 7-10 business days.",
+    certificationInfo: "Includes gemological certificate and lifetime Aurelian warranty.",
+    rating: 4.9,
+    reviewCount: 17,
+  },
+  {
+    id: "prod_south_sea_pearl_pendant",
+    slug: "south-sea-pearl-pendant",
+    name: "South Sea Pearl Pendant",
+    collection: "Signature Gold",
+    category: "necklaces",
+    price: 2100,
+    description:
+      "A minimalist pendant necklace featuring a single large South Sea pearl suspended from a delicate platinum chain, high-luster with hints of champagne.",
+    images: [
+      {
+        id: "img_pearl_pendant_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuCaLWwRkbhIwAoW0Zm6BTgj76UKsoTm6O6P9Ksf5viWSGXFlcYPNA7lIxgpnbGXPRPo03qpq76QmxigDb6H-3VA9HRir4Kw646Gb7XV11WPV94qXm4mS5U8Pvv_xoV8ezTzBbGItjQxkwGD3259h0dYWZOC3a2Y8r_ehHyacwyXZMkB_XtaAUyQz7qd-U-yG2spp4wcOq7yvtrCCQv4jfMzbM5AAOjO_RQKMWALE0mpuKfFrRfiizejpVedOdd0_FZXNCjN5EwnVOA",
+        alt: "A single South Sea pearl pendant on a delicate platinum chain",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.platinum],
+    stone: "pearl",
+    sizeOptions: [
+      { label: "16 inch", value: "16" },
+      { label: "18 inch", value: "18" },
+    ],
+    details: ["High-luster South Sea pearl, 11-12mm", "Delicate platinum cable chain"],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.7,
+    reviewCount: 9,
+  },
+  {
+    id: "prod_heritage_engraved_cuff",
+    slug: "heritage-engraved-cuff",
+    name: "Heritage Engraved Cuff",
+    collection: "Heritage Series",
+    category: "bracelets",
+    price: 4250,
+    description:
+      "A wide, textured 18k rose gold cuff bracelet with intricate hand-engraved floral patterns, glowing with a warm patina reminiscent of heirloom craftsmanship.",
+    images: [
+      {
+        id: "img_cuff_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBRLwJrsFBRqpqPFiqYZZ8fRLevAj7EbKO4gXkV_WcQdX2Jk_XfLdHU_uuU_5yKElIm2SLGM_FsOz8myii01CraZep5pzOlh4OgzVsSWuIwRicTCPuaBjKOBFE8HekprblJijfAXhPA26vQWRtqt9ZM4DD7Uw-ky7coOxBtly1lMYYuIVTZonHrVNHy1tFdr2dScZPLc1h9iQ2XLBmAKoQYLgN-puP5VETwIK5lWd1ghdvImzuVNEt4Pf1tWE7K9Ruwbx1NALnsZs8",
+        alt: "18k rose gold cuff bracelet with hand-engraved floral patterns",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.roseGold],
+    stone: "none",
+    details: ["Hand-engraved floral motif", "Adjustable open-cuff fit"],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.8,
+    reviewCount: 13,
+  },
+  {
+    id: "prod_pave_mini_hoops",
+    slug: "pave-mini-hoops",
+    name: "Pavé Mini Hoops",
+    collection: "Signature Gold",
+    category: "earrings",
+    price: 950,
+    description:
+      "Luxurious minimal hoop earrings in 18k yellow gold with microscopic pavé diamonds, bright, high-key, and ultra-clean in silhouette.",
+    images: [
+      {
+        id: "img_hoops_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDscQF5kFe_H91BJVYu5fqpgTwqeEkG2p8fSUd7r5QGsWSqfNwK0HzyL4We1Qd8IglUM3cN8IQewTW8aHdmXJpPedfhrybi-uzVHUY2SKeIeiMO9RvY4xzNWhkQqOSt6yATtKCx0n565DXUPWZMypH8-DARK-XSAUIeONvGAoK8Pl1RqEgV_Ot2MBOGkMNMPTS5T-qSkHjFme0NBiIsZFkKImco_FqxLyuL5zkxmrDydFw9g2UWfekNrLxzlUseyfIgrQarGF0Hf8M",
+        alt: "18k yellow gold mini hoop earrings with pavé diamonds",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold],
+    stone: "diamond",
+    details: ["Micro pavé-set diamonds", "Secure hinged snap closure"],
+    shippingInfo: "Complimentary insured shipping. Ships within 3-5 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.9,
+    reviewCount: 38,
+  },
+  {
+    id: "prod_horizon_band",
+    slug: "horizon-band",
+    name: "Horizon Band",
+    collection: "Modern Minimalist",
+    category: "rings",
+    price: 1200,
+    description:
+      "A thick, polished 18k white gold band ring with sharp reflections and a powerful, modern, architectural silhouette.",
+    images: [
+      {
+        id: "img_horizon_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuAMhT-q7rHrhwNapOIVUKF-PmynCmCIQFKpSIZqo28ftYbrCYcEfX6UB73MLvWx5nh9RWmQY3KJpEW-L3hdYZCaaOr9i3CaLeI-kq-FMDjyQkBx2RXCxY3EU_f_5wHDiBD9rserp1dJNAZGsb9VHfiTetHgOBTlyiUTXSBItp4ATFQiN-BxSdPUJd0eG3dVKUkeQQIsqFf1gJcOenqp9I6aDkqfkdk6QXA_nFZo1ynO1CFaQY5AMEkc64bWRMXlW33v2NhQFmfmXRY",
+        alt: "Polished 18k white gold band ring",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.whiteGold, METAL_OPTIONS.platinum],
+    stone: "none",
+    sizeOptions: [
+      { label: "6", value: "6" },
+      { label: "7", value: "7" },
+      { label: "8", value: "8" },
+    ],
+    details: ["Polished 18k white gold", "Comfort-fit interior"],
+    shippingInfo: "Complimentary insured shipping. Ships within 5-7 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.6,
+    reviewCount: 20,
+  },
+  {
+    id: "prod_lustrous_pearl_studs",
+    slug: "lustrous-pearl-studs",
+    name: "Lustrous Pearl Studs",
+    collection: "Signature Gold",
+    category: "earrings",
+    price: 450,
+    description:
+      "Macro jewelry-grade stud earrings featuring a luminous round pearl with deep, creamy luster, gentle and flattering for everyday elegance.",
+    images: [
+      {
+        id: "img_pearl_stud_1",
+        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuAxhrIq6L0lI9UR2rxvpOvTLez6fY2EYj9igNM6duRhNgzacryA2sJBnpXkzbH46UMwwM5rrk84EBVhBCVWaRETW2BvwuiuFx7pm8chB9NZ4fBMxspla4gPlLCZ5_Qm9Q_8-A4NRgNkszhePymatF1ys6fs1XEzftUfTq2fseAqy4RLj0p9BL3lLokEn5O9kFSyUc73RUMafIMRzkwuj2fB0a_mFts4auVKRUc709TG5IWPFbPd1fMR-tLLtPgyGdo_ORhY6DJED5Y",
+        alt: "Round pearl stud earring in yellow gold",
+      },
+    ],
+    metalOptions: [METAL_OPTIONS.yellowGold],
+    stone: "pearl",
+    details: ["Round luster pearls, 8mm", "18k yellow gold posts"],
+    shippingInfo: "Complimentary insured shipping. Ships within 3-5 business days.",
+    certificationInfo: "Includes lifetime Aurelian warranty.",
+    rating: 4.8,
+    reviewCount: 25,
+  },
+];
